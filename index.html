@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>فراسو</title>
-<meta name="claude:search" content="Persian right-to-left study tracker for students. Log a weekly report (tests, correct and wrong answers, study hours, sleep, night routine and review), browse past weeks, see progress charts and rule-based analysis, record exam percentages per lesson, and use a pomodoro or free study timer. Minimal purple look, works on phones.">
+<meta name="claude:search" content="Persian right-to-left study tracker for students. Log a weekly report (tests, correct and wrong answers, study hours, sleep, night routine and review), browse past weeks, see progress charts and rule-based analysis, record exam percentages per lesson, and use a pomodoro or free study timer. Shows a warm welcome postcard from the counselor on the first visit, plus a points and trophies club. Minimal purple look, works on phones.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
 <style>
@@ -8,6 +8,7 @@
 :root{
   --bg:#F6F4FA; --surface:#FFFFFF; --soft:#EEE9F8; --fg:#241C36; --muted:#6B6282; --line:#E3DDF0;
   --accent:#6A4CC4; --accent-fg:#FFFFFF;
+  --paper:#FFFCF8; --ink:#2B2140; --ink-soft:#6B6282; --hand:'Vazirmatn',Tahoma,sans-serif;
   --bronze:#C58450; --silver:#A9B2C3; --gold:#E3B02E; --emb:#2B2140;
   --good:#2A8466; --good-bg:#E4F3EC; --warn:#A8670F; --warn-bg:#FBF0DC; --bad:#C23E57; --bad-bg:#FBE6EB;
   --font:'Vazirmatn',Tahoma,system-ui,sans-serif; --r:14px;
@@ -251,6 +252,129 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 details.card summary{cursor:pointer;font-weight:700;font-size:14px}
 .rules{margin:0;padding:0 18px 0 0;display:grid;gap:4px;font-size:12px;color:var(--muted);line-height:1.8}
 
+/* postcard */
+.pc-scene{perspective:1400px;filter:drop-shadow(0 22px 26px rgba(60,40,120,.28))}
+.pc-card3d{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pc-card3d.flipped{transform:rotateY(180deg)}
+.pc-face{grid-area:1/1;position:relative;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.pc-front{aspect-ratio:4/5;background:#E4DAF8;cursor:pointer;color:var(--ink)}
+.pc-back{transform:rotateY(180deg);background:var(--paper);color:var(--ink);padding:20px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.pc-back::after{content:"";position:absolute;inset:9px;border:1px dashed rgba(106,76,196,.28);border-radius:14px;pointer-events:none}
+.pc-art{position:absolute;inset:0;width:100%;height:100%}
+.pc-ftext{position:absolute;top:26px;left:20px;right:20px;text-align:center;display:grid;gap:4px}
+.pc-kicker{font-size:12px;color:#5A4B7A;font-weight:500}
+.pc-hello{font:700 38px/1.45 var(--hand);color:var(--ink)}
+.pc-hello small{display:block;font:700 28px/1.5 var(--hand);color:#6A4CC4}
+.pc-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(255,255,255,.9);color:var(--ink);font-size:12px;font-weight:500;padding:7px 16px;border-radius:999px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.pc-hint svg{width:16px;height:16px;stroke:#6A4CC4;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pcbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+@media (prefers-reduced-motion:no-preference){.pc-hint{animation:pcbob 2.4s ease-in-out infinite}}
+
+/* back */
+.pc-btop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pc-from{display:flex;gap:10px;align-items:center;min-width:0}
+.pc-mlogo{width:34px;height:34px;border-radius:10px;background:#6A4CC4;display:grid;place-items:center;flex:none}
+.pc-mlogo svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pc-from b{display:block;font-size:15px;line-height:1.3}
+.pc-from small{font-size:11px;color:var(--ink-soft)}
+.pc-stampwrap{position:relative;width:70px;height:84px;flex:none}
+.pc-stampwrap .pc-stamp{position:absolute;inset:0;transform:rotate(4deg)}
+.pc-stampwrap .pc-pm{position:absolute;left:34px;top:30px;width:104px;height:56px;transform:rotate(-11deg);color:rgba(43,33,64,.55)}
+.pc-greet{font:700 28px/1.5 var(--hand);color:#6A4CC4;margin-top:2px}
+.pc-msg{display:grid;gap:8px;font-size:14px;line-height:1.95;color:var(--ink)}
+.pc-sign{display:grid;gap:0;justify-items:start;margin-top:2px}
+.pc-sign .pc-with{font-size:13px;color:var(--ink-soft)}
+.pc-sign .pc-sig{font:700 30px/1.4 var(--hand);color:#6A4CC4}
+.pc-sign svg{width:120px;height:10px;margin-top:-4px;stroke:#6A4CC4;fill:none;stroke-width:2;stroke-linecap:round;opacity:.7}
+.pc-sign small{font-size:11px;color:var(--ink-soft)}
+.pc-bbtn{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:4px}
+.pc-go{flex:1;height:44px;border:0;border-radius:12px;background:#6A4CC4;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.pc-turn{background:none;border:0;color:var(--ink-soft);font-size:12px;cursor:pointer;padding:10px 4px}
+
+
+.pc-card3d.pc-flipped{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){
+  .pc-card3d{transition:none}
+  .pc-card3d.pc-flipped{transform:none}
+  .pc-back{transform:none;visibility:hidden}
+  .pc-card3d.pc-flipped .pc-back{visibility:visible}
+  .pc-card3d.pc-flipped .pc-front{visibility:hidden}
+}
+.pcov{position:fixed;inset:0;z-index:60;background:rgba(24,16,48,.62);display:flex;overflow:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pcbox{margin:auto;width:100%;max-width:400px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}
+.pcbox>.pc-scene{width:100%}
+
+
+/* profile */
+.pbtn{flex:0 1 150px;min-width:0;align-self:flex-start;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border:0;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:500;cursor:pointer}
+.pbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pbtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prof .wide3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prof .cap{grid-column:1/-1;font-size:12px;font-weight:500}
+.prof .phint{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.prof select{padding:0 6px;font-size:15px}
+.bd-shadow{filter:drop-shadow(0 22px 26px rgba(60,40,120,.28))}
+.bd-card{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#E9DDFB;color:var(--ink)}
+.bd-art{position:absolute;inset:0;width:100%;height:100%}
+.bd-ftext{position:absolute;top:76px;left:16px;right:16px;text-align:center;display:grid;gap:2px}
+.bd-kicker{font-size:12px;color:#5A4B7A;font-weight:500}
+.bd-kicker:empty{display:none}
+.bd-hello{font:800 36px/1.5 var(--hand);color:var(--ink)}
+.bd-hello small{display:block;font:700 26px/1.5 var(--hand);color:#6A4CC4}
+.bd-emo{display:inline-block;width:40px;height:40px;vertical-align:-8px;margin-inline-start:6px;overflow:visible}
+.bd-blow{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:0;background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:10px 20px;border-radius:999px;white-space:nowrap;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 6px 16px -6px rgba(60,40,120,.45);transition:opacity .4s}
+.bd-blow svg{width:18px;height:18px;stroke:#6A4CC4;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd-card.bd-out .bd-blow{opacity:0;pointer-events:none}
+.bd-cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* motion */
+.bd-bl{transform-box:fill-box;transform-origin:center}
+.bd-fl{transform-box:fill-box;transform-origin:50% 100%}
+.bd-blw{transition:transform 2.3s cubic-bezier(.45,0,.85,.55) calc(var(--i) * .16s + .35s),opacity 1.8s linear calc(var(--i) * .16s + .7s)}
+#bd-strings{transition:opacity .9s}
+.bd-card.bd-out .bd-blw{transform:translateY(-580px);opacity:0}
+.bd-card.bd-out #bd-strings{opacity:0}
+.bd-fl{transition:opacity .45s,transform .45s}
+.bd-card.bd-out .bd-fl{animation:none;opacity:0;transform:scale(.25)}
+.bd-sm{opacity:0;transform-box:fill-box}
+.bd-card.bd-out .bd-sm{animation:bdsmoke 2s ease-out forwards}
+@keyframes bdsmoke{0%{opacity:.75;transform:translateY(0)}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes bdbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+@keyframes bdfloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes bdflick{from{transform:scale(1,1)}to{transform:scale(.88,1.12)}}
+@keyframes bdpop{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-26px) scale(1);opacity:0}}
+.bd-mh{transform-box:fill-box;transform-origin:center;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .bd-blow{animation:bdbob 2.4s ease-in-out infinite}
+  .bd-bl{animation:bdfloat 4.6s ease-in-out infinite alternate}
+  .bd-fl{animation:bdflick .7s ease-in-out infinite alternate}
+  .bd-mh{animation:bdpop 2.6s ease-out infinite}
+}
+
+/* letter */
+.bd-sheet{position:absolute;left:0;right:0;bottom:0;max-height:96%;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:12px 22px 20px;display:flex;flex-direction:column;gap:10px;transform:translateY(106%);transition:transform .85s cubic-bezier(.2,.8,.2,1);box-shadow:0 -16px 30px -14px rgba(60,40,120,.4);z-index:6}
+.bd-sheet.bd-show{transform:none}
+.bd-grab{width:40px;height:4px;border-radius:4px;background:rgba(106,76,196,.3);align-self:center;flex:none}
+.bd-greet{font:800 25px/1.5 var(--hand);color:#6A4CC4;margin-top:4px}
+.bd-msg{display:grid;gap:8px;font-size:14px;line-height:1.95;color:var(--ink)}
+.bd-msg p:empty{display:none}
+.bd-sign{display:grid;gap:0;justify-items:start;margin-top:2px}
+.bd-sign .bd-with{font-size:13px;color:var(--ink-soft)}
+.bd-sign .bd-sig{font:800 24px/1.5 var(--hand);color:#6A4CC4}
+.bd-sign svg{width:120px;height:10px;margin-top:-4px;stroke:#6A4CC4;fill:none;stroke-width:2;stroke-linecap:round;opacity:.7}
+.bd-sign small{font-size:11px;color:var(--ink-soft)}
+.bd-go{height:44px;border:0;border-radius:12px;background:#6A4CC4;color:#fff;font-weight:700;cursor:pointer;font-size:15px;margin-top:4px;flex:none}
+.bd-dismiss{transition:opacity .4s,transform .4s}
+.bd-dismiss.bd-gone{opacity:0;transform:translateY(14px) scale(.97);pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .bd-blw,#bd-strings,.bd-fl,.bd-sheet,.bd-dismiss,.bd-blow{transition:none}
+  .bd-card.bd-out .bd-blw{transform:none}
+}
+.pcbox>.bd-dismiss{width:100%}
+.bd-live{font-size:12px;color:#fff;text-align:center;margin-top:10px;min-height:1px}
+
 .toast{position:fixed;right:50%;transform:translateX(50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px}
 .sheet textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-size:14px;line-height:1.8;direction:rtl}
@@ -267,7 +391,16 @@ details.card summary{cursor:pointer;font-weight:700;font-size:14px}
           <p class="slogan">مسیر پیشرفتت رو ببین ✨</p>
         </div>
       </div>
-      <label class="who"><input id="p-name" type="text" maxlength="40" autocomplete="name" placeholder="نامت را بنویس" aria-label="نام دانش‌آموز"></label>
+      <button class="pbtn" id="p-btn" type="button" aria-expanded="false" aria-controls="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="p-btn-t">پروفایل</span></button>
+    </div>
+    <div class="prof" id="profile" role="group" aria-label="پروفایل" hidden>
+      <label class="field"><span>نام</span><input id="p-name" type="text" maxlength="40" autocomplete="given-name" placeholder="نامت را بنویس"></label>
+      <label class="field"><span>نام خانوادگی</span><input id="p-fam" type="text" maxlength="40" autocomplete="family-name" placeholder="نام خانوادگی"></label>
+      <span class="cap" id="b-cap">تاریخ تولد (شمسی)</span>
+      <div class="wide3" role="group" aria-labelledby="b-cap">
+        <select id="b-d" aria-label="روز"></select><select id="b-m" aria-label="ماه"></select><select id="b-y" aria-label="سال"></select>
+      </div>
+      <button class="btn primary" id="p-ok" type="button" style="grid-column:1/-1">ثبت</button>
     </div>
     <div id="banner"></div>
   </header>
@@ -508,6 +641,167 @@ details.card summary{cursor:pointer;font-weight:700;font-size:14px}
 </div>
 
 
+<div class="pcov" id="welcome" role="dialog" aria-modal="true" aria-label="کارت پستال خوش‌آمدگویی" hidden>
+  <div class="pcbox">
+    <div class="pc-scene">
+      <div class="pc-card3d" id="pc-card">
+
+        <!-- روی کارت -->
+        <div class="pc-face pc-front" id="pc-front" role="button" tabindex="0" aria-label="باز کردن کارت پستال خوش‌آمدگویی">
+          <svg class="pc-art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="pcsky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E2D8F8"/><stop offset=".5" stop-color="#F1DCEC"/><stop offset=".78" stop-color="#FBE1CD"/>
+              </linearGradient>
+              <symbol id="pcsp" viewBox="-10 -10 20 20"><path d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z" fill="#fff"/></symbol>
+            </defs>
+            <rect width="400" height="500" fill="url(#pcsky)"/>
+            <circle cx="282" cy="318" r="104" fill="#F7C9A4" opacity=".28"/>
+            <circle cx="282" cy="318" r="70" fill="#F7C9A4" opacity=".95"/>
+            <path d="M0 336C80 296 160 304 230 324C300 344 360 314 400 304V500H0Z" fill="#CDBDF2"/>
+            <path d="M0 386C90 346 170 366 250 356C320 348 370 356 400 346V500H0Z" fill="#A98FE3"/>
+            <path d="M0 446C100 406 210 438 400 400V500H0Z" fill="#6A4CC4"/>
+            <path d="M58 500C118 452 38 424 128 394C210 366 150 350 232 326" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 9" opacity=".9"/>
+            <path d="M232 327V296" stroke="#2B2140" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M232 296L258 305L232 314Z" fill="#6A4CC4"/>
+            <g fill="#fff" opacity=".9"><circle cx="40" cy="470" r="2.2"/><circle cx="72" cy="482" r="1.6"/><circle cx="352" cy="462" r="2.2"/><circle cx="318" cy="484" r="1.6"/></g>
+            <path d="M330 470V452" stroke="#F1E9FF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M330 456C330 450 324 447 319 448C319 453 324 457 330 456Z" fill="#F1E9FF"/>
+            <path d="M330 453C330 447 336 444 341 445C341 450 336 454 330 453Z" fill="#F1E9FF"/>
+            <use href="#pcsp" x="46" y="150" width="20" height="20" opacity=".95"/>
+            <use href="#pcsp" x="322" y="132" width="26" height="26"/>
+            <use href="#pcsp" x="300" y="214" width="14" height="14" opacity=".9"/>
+            <use href="#pcsp" x="78" y="236" width="12" height="12" opacity=".8"/>
+            <use href="#pcsp" x="196" y="196" width="10" height="10" opacity=".7"/>
+          </svg>
+          <div class="pc-ftext">
+            <p class="pc-kicker">یک کارت پستال برای تو</p>
+            <h1 class="pc-hello">خوش اومدی<small id="pc-n1">سارا جان</small></h1>
+          </div>
+          <div class="pc-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v5l5 1a2 2 0 011.6 2.3L18.5 19a2 2 0 01-2 1.7H11a2 2 0 01-1.6-.8L5 14a2 2 0 013-2.5z"/></svg>برای باز کردن کارت بزن</div>
+        </div>
+
+        <!-- پشت کارت -->
+        <div class="pc-face pc-back" id="pc-back" inert aria-hidden="true">
+          <div class="pc-btop">
+            <div class="pc-from">
+              <span class="pc-mlogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 4 3 7-9"/><path d="M15 7h5v5"/></svg></span>
+              <div><b>فراسو</b><small>مسیر پیشرفتت رو ببین</small></div>
+            </div>
+            <div class="pc-stampwrap">
+              <div class="pc-stamp" id="pc-stamp"></div>
+              <svg class="pc-pm" viewBox="0 0 104 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="30" cy="28" r="23"/><circle cx="30" cy="28" r="19" stroke-width=".8"/>
+                <text x="30" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="Vazirmatn,Tahoma,sans-serif">فراسو</text>
+                <text id="pc-pmd" x="30" y="37" text-anchor="middle" font-size="6.5" fill="currentColor" stroke="none" font-family="Vazirmatn,Tahoma,sans-serif"></text>
+                <path d="M56 17q6-5 12 0t12 0t12 0M56 28q6-5 12 0t12 0t12 0M56 39q6-5 12 0t12 0t12 0"/>
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="pc-greet" id="pc-g">سارا جان، سلام!</h2>
+          <div class="pc-msg">
+            <p>خوش اومدی به فراسو! اینجا قراره قدم‌به‌قدم مسیرت رو ببینی؛ هر هفته یه نقطهٔ تازه به نقشهٔ خودت اضافه می‌شه.</p>
+            <p>لازم نیست هر هفته عالی باشه. همین که ادامه بدی از همه‌چیز مهم‌تره. هر وقت خسته شدی یا یه جا گیر کردی، یادت باشه من کنارتم و توی جلسه‌هامون با هم حلش می‌کنیم.</p>
+            <p>به تو و مسیرت ایمان دارم. بزن بریم!</p>
+          </div>
+          <div class="pc-sign">
+            <span class="pc-with">با مهر،</span>
+            <span class="pc-sig">غزال خلیلی</span>
+            <svg viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6C25 1 45 9 70 4S105 3 118 6"/></svg>
+            <small>مشاور تو</small>
+          </div>
+          <div class="pc-bbtn">
+            <button class="pc-go" id="pc-go" type="button">بزن بریم</button>
+            <button class="pc-turn" id="pc-turn" type="button">دیدن روی کارت</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pcov" id="bday" role="dialog" aria-modal="true" aria-label="کارت تولد" hidden>
+  <div class="pcbox">
+  <div class="bd-dismiss" id="bd-stage">
+    <div class="bd-shadow">
+      <div class="bd-card" id="bd-card">
+        <svg class="bd-art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="bd-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E4D8FA"/><stop offset=".5" stop-color="#F6DCEA"/><stop offset=".85" stop-color="#FFE6D3"/>
+            </linearGradient>
+            <symbol id="bd-sp" viewBox="-10 -10 20 20"><path d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z" fill="#fff"/></symbol>
+          </defs>
+          <rect width="400" height="500" fill="url(#bd-sky)"/>
+          <g id="bd-confetti"></g>
+          <g id="bd-bunting"></g>
+          <use href="#bd-sp" x="150" y="206" width="14" height="14" opacity=".95"/>
+          <use href="#bd-sp" x="238" y="226" width="18" height="18"/>
+          <use href="#bd-sp" x="196" y="250" width="10" height="10" opacity=".8"/>
+          <g id="bd-strings" fill="none" stroke="#8A7BAA" stroke-width="1.3" stroke-linecap="round"></g>
+          <path d="M0 432Q200 418 400 432V500H0Z" fill="#6A4CC4"/>
+          <ellipse cx="200" cy="432" rx="116" ry="9" fill="#fff" opacity=".92"/>
+          <rect x="110" y="376" width="180" height="56" rx="9" fill="#FFF3E8"/>
+          <path d="M110 385q0-9 9-9h162q9 0 9 9v4q-8 12-17 2q-8 10-17 0q-8 12-17 1q-8 10-17 0q-8 12-17 1q-8 10-17 0q-8 12-17 1q-8 10-17 0q-9 10-17 0q-9 8-9-5Z" fill="#F4A6C0"/>
+          <rect x="138" y="334" width="124" height="44" rx="8" fill="#FFF3E8"/>
+          <path d="M138 342q0-8 8-8h108q8 0 8 8v3q-7 11-15 2q-7 9-15 0q-7 11-15 1q-7 9-15 0q-7 11-15 1q-7 9-15 0q-8 8-8-4Z" fill="#A98FE3"/>
+          <rect x="166" y="298" width="68" height="38" rx="7" fill="#FFF3E8"/>
+          <path d="M166 305q0-7 7-7h54q7 0 7 7v3q-6 9-13 2q-6 8-13 0q-6 9-12 1q-7 8-13 0q-6 7-7-3Z" fill="#F7C9A4"/>
+          <g fill="#F2C14E"><circle cx="128" cy="404" r="2.6"/><circle cx="158" cy="414" r="2.6"/><circle cx="196" cy="406" r="2.6"/><circle cx="236" cy="416" r="2.6"/><circle cx="268" cy="402" r="2.6"/></g>
+          <g fill="#6A4CC4"><circle cx="142" cy="420" r="2.4"/><circle cx="176" cy="398" r="2.4"/><circle cx="214" cy="420" r="2.4"/><circle cx="252" cy="396" r="2.4"/></g>
+          <g fill="#F4A6C0"><circle cx="156" cy="362" r="2.2"/><circle cx="200" cy="360" r="2.2"/><circle cx="244" cy="362" r="2.2"/></g>
+          <g>
+            <rect x="181" y="278" width="5" height="20" rx="2" fill="#6A4CC4"/><rect x="197.5" y="278" width="5" height="20" rx="2" fill="#F4A6C0"/><rect x="214" y="278" width="5" height="20" rx="2" fill="#8ED6C3"/>
+            <g class="bd-fl"><path d="M183.5 262C187 267 187 272 183.5 276C180 272 180 267 183.5 262Z" fill="#F2C14E"/></g>
+            <g class="bd-fl" style="animation-delay:-.3s;transition-delay:.15s"><path d="M200 262C203.5 267 203.5 272 200 276C196.5 272 196.5 267 200 262Z" fill="#F2C14E"/></g>
+            <g class="bd-fl" style="animation-delay:-.5s;transition-delay:.3s"><path d="M216.5 262C220 267 220 272 216.5 276C213 272 213 267 216.5 262Z" fill="#F2C14E"/></g>
+            <g fill="none" stroke="#8A7BAA" stroke-width="1.6" stroke-linecap="round">
+              <path class="bd-sm" d="M183.5 266q-4-6 1-11t-2-9" style="animation-delay:.1s"/>
+              <path class="bd-sm" d="M200 266q-4-6 1-11t-2-9" style="animation-delay:.25s"/>
+              <path class="bd-sm" d="M216.5 266q-4-6 1-11t-2-9" style="animation-delay:.4s"/>
+            </g>
+          </g>
+          <g id="bd-balloons"></g>
+        </svg>
+
+        <div class="bd-ftext">
+          <p class="bd-kicker" id="bd-kick"></p>
+          <h1 class="bd-hello">تولدت مبارک<svg class="bd-emo" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="#FFCB4C"/><circle cx="16" cy="16" r="15" fill="none" stroke="#E8A91F" stroke-width="1"/>
+            <path d="M10.5 15.6C8 14 6.6 12.6 6.6 10.8C6.6 9.2 7.8 8.2 9.2 8.2C9.9 8.2 10.3 8.5 10.5 8.9C10.7 8.5 11.1 8.2 11.8 8.2C13.2 8.2 14.4 9.2 14.4 10.8C14.4 12.6 13 14 10.5 15.6Z" fill="#E5365A"/>
+            <path d="M21.5 15.6C19 14 17.6 12.6 17.6 10.8C17.6 9.2 18.8 8.2 20.2 8.2C20.9 8.2 21.3 8.5 21.5 8.9C21.7 8.5 22.1 8.2 22.8 8.2C24.2 8.2 25.4 9.2 25.4 10.8C25.4 12.6 24 14 21.5 15.6Z" fill="#E5365A"/>
+            <path d="M8.5 19.2Q16 29 23.5 19.2Q16 21.4 8.5 19.2Z" fill="#7A2E1D"/>
+            <path d="M10 19.6Q16 21.2 22 19.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <path class="bd-mh" d="M9.6 7C8 5 7 4.2 7 3C7 2 7.8 1.4 8.7 1.4C9.2 1.4 9.5 1.6 9.6 1.9C9.7 1.6 10 1.4 10.5 1.4C11.4 1.4 12.2 2 12.2 3C12.2 4.2 11.2 5 9.6 7Z" fill="#FF6F8E"/>
+            <path class="bd-mh" style="animation-delay:1.3s" d="M22.4 7C20.8 5 19.8 4.2 19.8 3C19.8 2 20.6 1.4 21.5 1.4C22 1.4 22.3 1.6 22.4 1.9C22.5 1.6 22.8 1.4 23.3 1.4C24.2 1.4 25 2 25 3C25 4.2 24 5 22.4 7Z" fill="#FF6F8E"/>
+          </svg><small id="bd-n1">سارا جان</small></h1>
+        </div>
+
+        <button class="bd-blow" id="bd-blow" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 10-3-3"/><path d="M3 12h14a3 3 0 11-3 3"/><path d="M3 16h7"/></svg>آرزو کن و شمع‌ها رو فوت کن</button>
+
+        <div class="bd-sheet" id="bd-sheet" inert aria-hidden="true" role="region" aria-label="نامهٔ تولد">
+          <div class="bd-grab"></div>
+          <h2 class="bd-greet" id="bd-g">سارا جان، تولدت مبارک!</h2>
+          <div class="bd-msg"><p id="bd-m1"></p><p id="bd-m2"></p><p id="bd-m3"></p></div>
+          <div class="bd-sign">
+            <span class="bd-with">با مهر،</span>
+            <span class="bd-sig">غزال خلیلی</span>
+            <svg viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6C25 1 45 9 70 4S105 3 118 6"/></svg>
+            <small>مشاور تو</small>
+          </div>
+          <button class="bd-go" id="bd-go" type="button">ممنونم</button>
+        </div>
+
+        <canvas class="bd-cf" id="bd-cf" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <p class="bd-live" id="bd-live" aria-live="polite"></p>
+  </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="sheet" id="sheet" hidden>
   <strong>متن گزارش</strong>
@@ -618,8 +912,43 @@ state.goals=state.goals||{};
 state.timerDays=state.timerDays||{};
 state.todo.log=state.todo.log||{};
 var pn=$('#p-name');pn.value=state.profile.name||'';
-pn.addEventListener('input',function(){state.profile.name=pn.value.trim().slice(0,40);save()});
+pn.addEventListener('input',function(){state.profile.name=pn.value.trim().slice(0,40);save();pBtn()});
 function who(){return state.profile.name||''}
+function fullName(){var f=(state.profile.family||'').trim();return who()+(who()&&f?' '+f:(f||''))}
+
+/* ===== profile ===== */
+var JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function pd(n){return String(n).replace(/\d/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.charAt(+c)})}
+state.profile.family=state.profile.family||'';
+var pf=$('#p-fam');pf.value=state.profile.family;
+pf.addEventListener('input',function(){state.profile.family=pf.value.trim().slice(0,40);save();if(!$('#pane-send').hidden)updateSend()});
+function pBtn(){$('#p-btn-t').textContent=who()||'پروفایل'}
+function profOpen(o){$('#profile').hidden=!o;$('#p-btn').setAttribute('aria-expanded',String(o))}
+function profDone(){if(!who()){toast('اول نامت را بنویس');pn.focus();return}profOpen(false);pcOpen();bdCheck()}
+$('#p-btn').onclick=function(){if($('#profile').hidden)profOpen(true);else profDone()};
+$('#p-ok').onclick=profDone;
+function daysIn(m){return m>=1&&m<=6?31:30}
+function fillDays(){
+  var d=$('#b-d'),keep=+d.value,mx=daysIn(+$('#b-m').value||1),h='<option value="">روز</option>';
+  for(var i=1;i<=mx;i++)h+='<option value="'+i+'">'+pd(i)+'</option>';
+  d.innerHTML=h;if(keep&&keep<=mx)d.value=String(keep);
+}
+function fillBirth(){
+  var b=state.profile.birth||{},h='<option value="">ماه</option>';
+  JM.forEach(function(n,i){h+='<option value="'+(i+1)+'">'+n+'</option>'});
+  $('#b-m').innerHTML=h;
+  var y='<option value="">سال</option>';for(var i=1400;i>=1360;i--)y+='<option value="'+i+'">'+pd(i)+'</option>';
+  $('#b-y').innerHTML=y;
+  if(b.m)$('#b-m').value=String(b.m);fillDays();if(b.d)$('#b-d').value=String(b.d);if(b.y)$('#b-y').value=String(b.y);
+}
+function birthChange(e){
+  if(e&&e.target.id==='b-m')fillDays();
+  var d=+$('#b-d').value,m=+$('#b-m').value,y=+$('#b-y').value;
+  if(d&&m&&y){state.profile.birth={y:y,m:m,d:d};save();bdCheck()}
+  else if(!d&&!m&&!y){delete state.profile.birth;save()}
+}
+['#b-d','#b-m','#b-y'].forEach(function(s){$(s).addEventListener('change',birthChange)});
+fillBirth();pBtn();profOpen(!who());
 
 /* metrics */
 function konkur(c,w,n){return n>0?(c*3-w)/(n*3)*100:null}
@@ -1437,7 +1766,7 @@ function sendExams(v){
   return [];
 }
 function buildSend(){
-  var W=sendWeeks(sendSel.w),E=sendExams(sendSel.e),nm=who();
+  var W=sendWeeks(sendSel.w),E=sendExams(sendSel.e),nm=fullName();
   if(!W.length&&!E.length&&!sendSel.club)return '';
   var L=['گزارش فراسو'+(nm?' | '+nm:'')];
   if(W.length){L.push('','گزارش هفتگی');W.forEach(function(k,i){if(i)L.push('---');L.push(reportBlock(k))})}
@@ -1478,6 +1807,144 @@ $('#s-club').onchange=function(){sendSel.club=this.checked;updateSend()};
 $('#s-copy').onclick=function(){var t=$('#s-prev').value;if(t)copyText(t)};
 pn.addEventListener('input',function(){if(!$('#pane-send').hidden)updateSend()});
 
+/* ===== welcome postcard ===== */
+var pcFlipped=false;
+(function(){
+  var w=60,h=72,r=2.5,d='';
+  for(var x=6;x<w;x+=8){d+='<circle cx="'+x+'" cy="0" r="'+r+'"/><circle cx="'+x+'" cy="'+h+'" r="'+r+'"/>'}
+  for(var y=6;y<h;y+=8){d+='<circle cx="0" cy="'+y+'" r="'+r+'"/><circle cx="'+w+'" cy="'+y+'" r="'+r+'"/>'}
+  $('#pc-stamp').innerHTML='<svg viewBox="-4 -4 68 80" width="100%" height="100%" aria-hidden="true">'+
+    '<rect width="60" height="72" fill="#6A4CC4"/><g style="fill:var(--paper)">'+d+'</g>'+
+    '<rect x="6" y="6" width="48" height="60" fill="#EEE9F8"/>'+
+    '<circle cx="36" cy="34" r="10" fill="#F7C9A4"/>'+
+    '<path d="M6 46C20 38 34 44 54 36V66H6Z" fill="#A98FE3"/><path d="M6 56C22 50 38 56 54 50V66H6Z" fill="#6A4CC4"/>'+
+    '<path d="M24 52V44" stroke="#EEE9F8" stroke-width="1.8" stroke-linecap="round"/>'+
+    '<path d="M24 46C24 42 20 41 17 42C17 45 20 47 24 46Z" fill="#EEE9F8"/><path d="M24 45C24 41 28 40 31 41C31 44 28 46 24 45Z" fill="#EEE9F8"/>'+
+    '<text x="30" y="14.5" text-anchor="middle" font-size="7" font-weight="700" fill="#2B2140" font-family="Vazirmatn,Tahoma,sans-serif">فراسو</text></svg>';
+  $('#pc-pmd').textContent=fDM.format(new Date());
+})();
+function pcName(){var v=who();$('#pc-n1').textContent=v?v+' جان':'دوست من';$('#pc-g').textContent=v?v+' جان، سلام!':'سلام دوست من!'}
+function pcFlip(to){
+  pcFlipped=to;$('#pc-card').classList.toggle('pc-flipped',to);
+  $('#pc-front').inert=to;$('#pc-back').inert=!to;
+  $('#pc-front').setAttribute('aria-hidden',String(to));$('#pc-back').setAttribute('aria-hidden',String(!to));
+  if(to)setTimeout(function(){$('#pc-go').focus({preventScroll:true})},500);
+}
+function pcOpen(){
+  if(state.profile.welcomed||!who()||!$('#welcome').hidden)return;
+  pcName();pcFlip(false);
+  $('#welcome').hidden=false;$('#welcome').scrollTop=0;
+  document.querySelector('.wrap').inert=true;
+  $('#pc-front').focus({preventScroll:true});
+}
+function pcClose(){
+  state.profile.welcomed=true;save();
+  $('#welcome').hidden=true;document.querySelector('.wrap').inert=false;
+  if(who())profOpen(false);
+  bdCheck();
+}
+$('#pc-front').addEventListener('click',function(){pcFlip(true)});
+$('#pc-front').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pcFlip(true)}});
+$('#pc-turn').onclick=function(){pcFlip(false);$('#pc-front').focus({preventScroll:true})};
+$('#pc-go').onclick=pcClose;
+
+/* ===== birthday card ===== */
+var BDC=['#6A4CC4','#F4A6C0','#F7C9A4','#F2C14E','#8ED6C3','#A98FE3'],bdBlown=false,bdBuilt=false,bdSeed=7;
+var BDRED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+var jFmt=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+function jNow(dt){var o={};jFmt.formatToParts(dt||new Date()).forEach(function(p){if(p.type==='year'||p.type==='month'||p.type==='day')o[p.type]=+p.value});return o}
+function bdDue(){
+  var b=state.profile.birth;if(!b||!who())return false;
+  var t=jNow();if(state.profile.bdYear===t.year)return false;
+  if(t.month===b.m&&t.day===b.d)return true;
+  if(b.m===12&&b.d===30&&t.month===12&&t.day===29)return jNow(new Date(Date.now()+864e5)).month===1;
+  return false;
+}
+function bdRnd(){bdSeed=(bdSeed*16807)%2147483647;return (bdSeed-1)/2147483646}
+function bdBuild(){
+  if(bdBuilt)return;bdBuilt=true;
+  var g='<path d="M-10 18Q200 62 410 18" fill="none" stroke="#8A7BAA" stroke-width="1.6"/>';
+  for(var i=0;i<=10;i++){
+    var t=i/10,x=-10+420*t,y=18+88*t*(1-t);
+    g+='<path d="M'+(x-14).toFixed(1)+' '+y.toFixed(1)+'L'+(x+14).toFixed(1)+' '+y.toFixed(1)+'L'+x.toFixed(1)+' '+(y+27).toFixed(1)+'Z" fill="'+BDC[i%BDC.length]+'"/>';
+  }
+  $('#bd-bunting').innerHTML=g;
+  var c='';
+  for(var k=0;k<34;k++){
+    var cx=(bdRnd()*380+10).toFixed(1),cy=(bdRnd()*300+100).toFixed(1),col=BDC[k%BDC.length],rot=(bdRnd()*180).toFixed(0);
+    c+=k%3?'<rect x="'+cx+'" y="'+cy+'" width="6" height="3.2" rx="1" fill="'+col+'" opacity=".9" transform="rotate('+rot+' '+cx+' '+cy+')"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="'+col+'" opacity=".9"/>';
+  }
+  $('#bd-confetti').innerHTML=c;
+  var B=[[50,232,'#6A4CC4',70],[92,306,'#F4A6C0',112],[350,228,'#F7C9A4',332],[308,304,'#F2C14E',290],[368,336,'#8ED6C3',346]],bs='',ss='';
+  B.forEach(function(b,i){
+    var x=b[0],y=b[1];
+    ss+='<path d="M'+x+' '+(y+38)+'C'+(x-7)+' '+(y+70)+' '+(x+9)+' '+(y+98)+' '+b[3]+' 427"/>';
+    bs+='<g class="bd-blw" style="--i:'+i+'"><g class="bd-bl" style="animation-delay:-'+(i*0.9).toFixed(1)+'s"><ellipse cx="'+x+'" cy="'+y+'" rx="27" ry="33" fill="'+b[2]+'"/>'+
+        '<path d="M'+(x-4.5)+' '+(y+34)+'L'+x+' '+(y+42)+'L'+(x+4.5)+' '+(y+34)+'Z" fill="'+b[2]+'"/>'+
+        '<ellipse cx="'+(x-10)+'" cy="'+(y-12)+'" rx="5" ry="10" fill="#fff" opacity=".38" transform="rotate(20 '+(x-10)+' '+(y-12)+')"/></g></g>';
+  });
+  $('#bd-strings').innerHTML=ss;$('#bd-balloons').innerHTML=bs;
+}
+function bdBurst(){
+  if(BDRED)return;
+  var cv=$('#bd-cf'),box=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  if(!box.width)return;
+  cv.width=box.width*dpr;cv.height=box.height*dpr;
+  var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  var P=[];
+  function wave(n,delay){for(var i=0;i<n;i++)P.push({x:box.width/2+(Math.random()-.5)*70,y:box.height*.6,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,w:5+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.45,c:BDC[i%BDC.length],d:delay})}
+  wave(90,0);wave(70,350);
+  var t0=performance.now(),DUR=3200;
+  function frame(t){
+    var dt=t-t0;ctx.clearRect(0,0,box.width,box.height);
+    P.forEach(function(p){
+      if(dt<p.d)return;
+      p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,1-dt/DUR);ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+    });
+    if(dt<DUR&&!$('#bday').hidden)requestAnimationFrame(frame);else ctx.clearRect(0,0,box.width,box.height);
+  }
+  requestAnimationFrame(frame);
+}
+function bdLetter(){
+  var s=$('#bd-sheet');s.classList.add('bd-show');s.inert=false;s.setAttribute('aria-hidden','false');
+  setTimeout(function(){$('#bd-go').focus({preventScroll:true})},BDRED?0:700);
+}
+function bdBlow(){
+  if(bdBlown)return;bdBlown=true;
+  $('#bd-card').classList.add('bd-out');
+  $('#bd-live').textContent='شمع‌ها خاموش شدند. آرزوت برآورده بشه!';
+  if(BDRED){bdLetter();return}
+  setTimeout(bdBurst,650);setTimeout(bdLetter,1700);
+}
+function bdOpen(){
+  if(!$('#bday').hidden)return;
+  bdBuild();
+  bdBlown=false;$('#bd-card').classList.remove('bd-out');
+  var s=$('#bd-sheet');s.classList.remove('bd-show');s.inert=true;s.setAttribute('aria-hidden','true');s.scrollTop=0;
+  $('#bd-live').textContent='';$('#bd-stage').classList.remove('bd-gone');
+  var v=who();
+  $('#bd-n1').textContent=v+' جان';$('#bd-g').textContent=v+' جان، تولدت مبارک!';
+  $('#bd-kick').textContent='';
+  $('#bd-m1').textContent='امروز روز توئه! خوشحالم که توی این مسیر کنارت هستم و هر هفته می‌بینم چقدر قوی‌تر می‌شی.';
+  $('#bd-m2').textContent='آرزو می‌کنم سالی پر از آرامش، انرژی و قدم‌های بزرگ داشته باشی. هر قدمی که برداری، من پای کارتم.';
+  $('#bd-m3').textContent='';
+  $('#bday').hidden=false;$('#bday').scrollTop=0;
+  document.querySelector('.wrap').inert=true;
+  $('#bd-blow').focus({preventScroll:true});
+}
+function bdClose(){
+  state.profile.bdYear=jNow().year;save();
+  $('#bd-stage').classList.add('bd-gone');
+  setTimeout(function(){$('#bday').hidden=true;document.querySelector('.wrap').inert=false},BDRED?0:420);
+}
+function bdCheck(){
+  if(!state.profile.welcomed||!$('#welcome').hidden||!$('#bday').hidden)return;
+  if(bdDue())bdOpen();
+}
+$('#bd-blow').onclick=bdBlow;
+$('#bd-go').onclick=bdClose;
+
 /* ===== routing ===== */
 var VIEWS=['report','progress','exams','club','archive','tools'],PANES=['timer','checklist','percent','letter','send'],view='report',tool='';
 function renderTools(){
@@ -1510,6 +1977,8 @@ function go(){
 }
 window.addEventListener('hashchange',go);
 go();
+pcOpen();
+bdCheck();
 })();
 </script>
 
